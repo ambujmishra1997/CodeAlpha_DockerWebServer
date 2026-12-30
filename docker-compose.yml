@@ -1,0 +1,16 @@
+services:
+  webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: codealpha-webserver:v1.0.0
+    container_name: codealpha-webserver
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - codealpha-network
+
+networks:
+  codealpha-network:
+    driver: bridge
